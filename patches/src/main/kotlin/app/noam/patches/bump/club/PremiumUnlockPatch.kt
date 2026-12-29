@@ -31,13 +31,15 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
  */
 private fun reportEntitledWhenOn(method: MutableMethod): Boolean {
     val code = method.code()
-    val newInstanceIndex = code.indexOfFirst { it.opcode == Opcode.NEW_INSTANCE }
-    if (newInstanceIndex < 1 || code[newInstanceIndex - 1].opcode != Opcode.SGET_OBJECT) return false
+    val newInstanceIndex = code.indices.firstOrNull { i ->
+        i >= 1 && code[i].opcode == Opcode.NEW_INSTANCE && code[i - 1].opcode == Opcode.SGET_OBJECT &&
+            ((code[i - 1] as? ReferenceInstruction)?.reference as? FieldReference)?.name == "FALSE"
+    } ?: return false
     val sgetIndex = newInstanceIndex - 1
     val literalIndex = newInstanceIndex + 1
     val invokeIndex = literalIndex + 1
     val returnIndex = invokeIndex + 1
-    if (code.getOrNull(literalIndex)?.opcode != Opcode.CONST_16 ||
+    if (code.getOrNull(literalIndex)?.opcode !in setOf(Opcode.CONST_16, Opcode.CONST_4, Opcode.CONST) ||
         code.getOrNull(invokeIndex)?.opcode != Opcode.INVOKE_DIRECT ||
         code.getOrNull(returnIndex)?.opcode != Opcode.RETURN_OBJECT
     ) {

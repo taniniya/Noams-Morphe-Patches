@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T13:55:39",
-  "description": "My Morphe patches for the apps I use.",
-  "download_url": "https://github.com/ImNoammm/Noams-Morphe-Patches/releases/download/v1.9.0/noams-morphe-patches-1.9.0.mpp",
+  "created_at": "2026-12-29T19:45:00",
+  "description": "Bump専用フォーク（日本語化・位置偽装）",
+  "download_url": "https://github.com/taniniya/Noams-Morphe-Patches/releases/download/v1.9.1/noams-morphe-patches-1.9.1.mpp",
   "signature_download_url": "",
-  "version": "1.9.0"
+  "version": "1.9.1"
 }

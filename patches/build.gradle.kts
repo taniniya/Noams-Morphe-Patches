@@ -2,12 +2,12 @@ group = "app.noam"
 
 patches {
     about {
-        name = "Noam's Morphe Patches"
-        description = "My Morphe patches for the apps I use."
-        source = "git@github.com:ImNoammm/Noams-Morphe-Patches.git"
-        author = "ImNoammm"
+        name = "Bump用パッチ（taniniyaフォーク）"
+        description = "Bump専用フォーク。日本語化・位置偽装・設定行修正。"
+        source = "git@github.com:taniniya/Noams-Morphe-Patches.git"
+        author = "taniniya (fork of ImNoammm)"
         contact = "na"
-        website = "https://github.com/ImNoammm/Noams-Morphe-Patches"
+        website = "https://github.com/taniniya/Noams-Morphe-Patches"
         license = "GNU General Public License v3.0"
     }
 }
