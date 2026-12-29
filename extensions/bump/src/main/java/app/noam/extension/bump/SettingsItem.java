@@ -8,6 +8,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,6 +33,7 @@ public final class SettingsItem {
     static final int GOLD_DARK = 0xFFC8902E;
     private static final Function1<Object, Object> FACTORY = context -> row((Context) context);
     private static Method androidView;
+    private static boolean reported;
 
     public SettingsItem() {
     }
@@ -49,8 +51,15 @@ public final class SettingsItem {
     public Object invoke(Object scope, Object composer, Object changed) {
         try {
             // Defaults 0b110: Bump's own default modifier and no update step.
-            androidView().invoke(null, FACTORY, null, null, composer, 0, 6);
-        } catch (Throwable ignored) {
+            int changedBits = changed instanceof Integer ? (Integer) changed : 0;
+            androidView().invoke(null, FACTORY, null, null, composer, changedBits, 6);
+        } catch (Throwable error) {
+            // Never fail silently: a missing row is undebuggable without this.
+            Log.e("NoamPatches", "パッチ設定行の表示に失敗", error);
+            if (!reported) {
+                reported = true;
+                Utils.toast("パッチ設定行の表示に失敗: " + error);
+            }
         }
         // Bump's copy of kotlin.Unit is renamed; the caller ignores the result.
         return null;
@@ -90,8 +99,8 @@ public final class SettingsItem {
 
         LinearLayout texts = new LinearLayout(context);
         texts.setOrientation(LinearLayout.VERTICAL);
-        texts.addView(Ui.text(context, "Noam's Patches", 17, Ui.TEXT, true));
-        TextView subtitle = Ui.text(context, "Mod settings", 14, Ui.CARD_SUBTEXT, false);
+        texts.addView(Ui.text(context, "パッチ設定", 17, Ui.TEXT, true));
+        TextView subtitle = Ui.text(context, "位置偽装などの設定", 14, Ui.CARD_SUBTEXT, false);
         subtitle.setPadding(0, Ui.dp(context, 2), 0, 0);
         texts.addView(subtitle);
         card.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));

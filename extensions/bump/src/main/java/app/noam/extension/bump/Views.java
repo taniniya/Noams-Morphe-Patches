@@ -2,7 +2,7 @@ package app.noam.extension.bump;
 
 /**
  * Bump tells a friend when you open their profile (their "Profile viewers") and when you look at them on the map
- * (their "Map viewers", the "x looked at you" count). With "Hide that I looked" on:
+ * (their "Map viewers", the "x looked at you" count). With "見たことを隠す" on:
  *  - the profile-view and per-friend focus calls the app makes are skipped as if they had worked ({@link #skip});
  *  - the batch report the core sends by itself for the friends framed on the map is stopped inside the core, before it
  *    reaches the server ({@link MapLooks}).
@@ -10,7 +10,7 @@ package app.noam.extension.bump;
  */
 public final class Views {
     static final String KEY = "hide_views";
-    private static final String CANT_HIDE = "Hide that I looked can't hide the map's \"looked at you\" count in this Bump version.";
+    private static final String CANT_HIDE = "このBumpバージョンでは地図の「見られた」回数を隠せません。";
 
     private Views() {
     }

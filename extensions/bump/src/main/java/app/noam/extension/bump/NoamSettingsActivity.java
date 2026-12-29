@@ -13,7 +13,7 @@ public final class NoamSettingsActivity extends Activity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         super.onCreate(savedInstanceState);
         Utils.setContext(this);
-        setTitle("Noam's Patches");
+        setTitle("パッチ設定");
         setContentView(PatchesMenu.build(this, this::finish));
         lightBars(getWindow());
     }

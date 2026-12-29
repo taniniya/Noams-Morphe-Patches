@@ -9,9 +9,9 @@ private const val FUNCTION1 = "Lkotlin/jvm/functions/Function1;"
 
 @Suppress("unused")
 val noForcedUpdatePatch = bytecodePatch(
-    name = "No forced update",
-    description = "The app never locks you out to make you update. It keeps working until amo's server stops " +
-        "accepting this version.",
+    name = "強制アップデートなし",
+    description = "アップデートを強制してアプリを使えなくすることはありません。amoのサーバーがこのバージョンを" +
+        "受け付けなくなるまで使い続けられます。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

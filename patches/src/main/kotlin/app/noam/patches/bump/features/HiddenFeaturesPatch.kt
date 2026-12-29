@@ -20,8 +20,8 @@ import com.android.tools.smali.dexlib2.Opcode
 
 @Suppress("unused")
 val hiddenFeaturesPatch = bytecodePatch(
-    name = "Hidden features",
-    description = "Adds switches in Noam's Patches for features Bump has but keeps off.",
+    name = "隠し機能",
+    description = "Bumpにあるのに無効化されている機能のスイッチをパッチ設定に追加します。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

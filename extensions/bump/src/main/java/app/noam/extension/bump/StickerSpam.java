@@ -29,7 +29,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import kotlin.jvm.functions.Function1;
 
 /**
- * Sticker bursts. Holding a sticker on a friend through a 3, 2, 1 countdown and letting go keeps its send
+ * ステッカーをまとめて送信. Holding a sticker on a friend through a 3, 2, 1 countdown and letting go keeps its send
  * session open and asks how many to send. The rest of that number then goes out a fixed number at a time: the next
  * one starts when the core answers for an earlier one. Bump gives every finger on a sticker a session of its own,
  * each a stream to the server, so a burst opens more of them the same way, up to {@link #MAX_SESSIONS}.
@@ -184,7 +184,7 @@ public final class StickerSpam {
             }
         }
         if (!press.asking) return end;
-        press.dialog = Ui.askNumber(activity, "Send how many?",
+        press.dialog = Ui.askNumber(activity, "何個送りますか？",
                 press.sent + (press.sent == 1 ? " was" : " were") + " sent while you held it.",
                 String.valueOf(Math.max(100, press.sent + 1)),
                 count -> {

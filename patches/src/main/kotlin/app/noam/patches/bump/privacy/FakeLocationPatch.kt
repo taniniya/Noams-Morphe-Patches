@@ -26,10 +26,10 @@ private const val LONG_CLICK_LISTENER = "com.google.android.gms.maps.internal.IO
 
 @Suppress("unused")
 val fakeLocationPatch = bytecodePatch(
-    name = "Fake my location",
-    description = "Adds a switch in Noam's Patches. When it's on, friends see you at a spot you pick instead of " +
-        "where you really are. Hold a spot on Bump's map to pick it. It doesn't use a mock location app, so Bump " +
-        "doesn't mark the location as faked.",
+    name = "位置情報を偽装",
+    description = "パッチ設定にスイッチを追加します。オンにすると本当の場所ではなく選んだ場所にいるように友達へ見えます。" +
+        "地図上の場所を長押しして選びます。モック位置情報アプリを使わないので、" +
+        "偽装した位置情報として印が付きません。初期状態でオンです。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

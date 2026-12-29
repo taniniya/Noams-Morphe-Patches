@@ -34,7 +34,7 @@ private const val OBJECT = "Ljava/lang/Object;"
 private const val STRING = "Ljava/lang/String;"
 
 private val freeMapStylePatch = resourcePatch(
-    description = "Adds the free map's style to the app.",
+    description = "無料地図のスタイルをアプリに追加します。",
 ) {
     execute {
         val style = object {}.javaClass.getResourceAsStream("/bump/map.json")?.readBytes()
@@ -59,10 +59,10 @@ private fun BytecodePatchContext.place(what: String, matches: (Instruction) -> B
 
 @Suppress("unused")
 val freeMapPatch = bytecodePatch(
-    name = "Map without root",
-    description = "Google only sends Bump's map to an app signed by amo, so without root it stays empty. This shows a " +
-        "free map from OpenStreetMap instead, in Bump's own colors, with satellite photos too. With root (Root mount " +
-        "mode) Bump keeps Google's map.",
+    name = "rootなしで地図表示",
+    description = "Googleの地図はamoの署名アプリにしか配信されず、rootなしでは空になります。代わりに" +
+        "OpenStreetMapの無料地図をBumpの配色で表示します。衛星写真も使えます。rootあり（Root mount" +
+        "モード）ではGoogleの地図のままです。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

@@ -60,10 +60,10 @@ private fun Instruction.registers(): List<Int> = when (this) {
 
 @Suppress("unused")
 val hideOnlinePatch = bytecodePatch(
-    name = "Ghost mode",
-    description = "Adds a Ghost mode button on the map, under the notifications bell. When it's on, Bump doesn't send " +
-        "that you have the app open, that you're in a chat, or what you're doing there, typing included. " +
-        "Location sharing keeps working.",
+    name = "ゴーストモード",
+    description = "地図の通知ベルの下にゴーストモードボタンを追加します。オンにするとアプリを開いていること、" +
+        "チャットにいること、入力中を含む操作内容を送信しなくなります。" +
+        "位置情報の共有はそのまま動きます。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

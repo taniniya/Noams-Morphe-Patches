@@ -38,9 +38,9 @@ private val Method.isStatic get() = AccessFlags.STATIC.isSet(accessFlags)
 
 @Suppress("unused")
 val rightToLeftPatch = bytecodePatch(
-    name = "Hebrew in chat",
-    description = "Hebrew and Arabic messages run from the right, start at the right, and keep their words whole. " +
-        "Messages in English stay as they are.",
+    name = "チャットでヘブライ語・アラビア語対応",
+    description = "ヘブライ語とアラビア語のメッセージを右から表示し、単語が途中で切れないようにします。" +
+        "英語のメッセージはそのままです。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

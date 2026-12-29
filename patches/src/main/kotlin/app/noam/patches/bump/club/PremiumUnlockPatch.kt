@@ -76,9 +76,9 @@ private fun reportEntitledWhenOn(method: MutableMethod): Boolean {
 
 @Suppress("unused")
 val premiumUnlockPatch = bytecodePatch(
-    name = "Client side premium unlock",
-    description = "Adds a switch in Noam's Patches. When it's on, Bump treats your account as Bump Club on the " +
-        "client: premium UI unlocks and upsells disappear. The server still knows you are not subscribed.",
+    name = "プレミアム解放（端末内のみ）",
+    description = "パッチ設定にスイッチを追加します。オンにすると端末内ではBump Club加入者として扱われ、" +
+        "プレミアムUIが解放されて勧誘が消えます。サーバー側では未加入のままです。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

@@ -29,9 +29,9 @@ private const val STRING = "Ljava/lang/String;"
 
 @Suppress("unused")
 val closedLocationPatch = bytecodePatch(
-    name = "No location while closed",
-    description = "Adds a switch in Noam's Patches. When it's on, Bump follows your location only while it's open, " +
-        "and doesn't ask for the \"Allow all the time\" permission.",
+    name = "閉じている間は位置情報を止める",
+    description = "パッチ設定にスイッチを追加します。オンにするとBumpを開いている間だけ位置情報を追跡し、" +
+        "「常に許可」の権限を求めなくなります。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

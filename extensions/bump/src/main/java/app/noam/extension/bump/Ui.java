@@ -256,7 +256,7 @@ final class Ui {
         card.addView(input, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height));
 
         boolean[] answered = {false};
-        TextView sendButton = button(context, "Send", true);
+        TextView sendButton = button(context, "送信", true);
         sendButton.setOnClickListener(view -> {
             int count;
             try {
@@ -270,7 +270,7 @@ final class Ui {
             send.accept(count);
         });
         card.addView(sendButton);
-        TextView cancelButton = button(context, "Cancel", false);
+        TextView cancelButton = button(context, "キャンセル", false);
         cancelButton.setOnClickListener(view -> dialog.cancel());
         card.addView(cancelButton);
         dialog.setOnDismissListener(view -> {
@@ -327,7 +327,7 @@ final class Ui {
 
         FrameLayout cross = new FrameLayout(context);
         cross.setForeground(new Cross(MUTED, dp(context, 12), dp(context, 3)));
-        cross.setContentDescription("Stop");
+        cross.setContentDescription("停止");
         cross.setOnClickListener(stop);
         pill.addView(cross, new LinearLayout.LayoutParams(dp(context, 48), dp(context, 48)));
         return pill;

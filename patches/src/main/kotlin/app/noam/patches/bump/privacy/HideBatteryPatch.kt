@@ -19,9 +19,9 @@ private const val DEVICE_BINDING = "Lco/amo/core/device/RustNativeFunctions;"
 
 @Suppress("unused")
 val hideBatteryPatch = bytecodePatch(
-    name = "Hide my battery",
-    description = "Adds a switch in Noam's Patches. When it's on, friends see your battery at a percent you pick " +
-        "(100 unless you change it), not charging and with battery saver off, whatever your phone's real battery is.",
+    name = "バッテリー残量を隠す",
+    description = "パッチ設定にスイッチを追加します。オンにすると友達には選んだパーセント（変更しなければ100）で、" +
+        "充電中ではなく省電力オフとして表示されます。本当の残量とは関係ありません。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

@@ -8,8 +8,8 @@ import app.noam.patches.bump.shared.wrapStreamDecoder
 
 @Suppress("unused")
 val hideClubBannerPatch = bytecodePatch(
-    name = "Hide Bump Club banner",
-    description = "Bump's banner that advertises Bump Club, its paid subscription, never shows.",
+    name = "Bump Clubバナーを非表示",
+    description = "有料サブスクリプションBump Clubの宣伝バナーを表示しません。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

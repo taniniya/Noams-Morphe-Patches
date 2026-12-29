@@ -15,9 +15,9 @@ private const val SUFFIX = "noam"
 
 @Suppress("unused")
 val clonePatch = resourcePatch(
-    name = "Clone Bump",
-    description = "Renames the app to co.amo.android.location.$SUFFIX so it installs next to the real Bump app " +
-        "instead of over it. The clone needs \"Map without root\" to have a map.",
+    name = "Bumpを複製",
+    description = "パッケージ名をco.amo.android.location.$SUFFIXに変えて、本物のBumpと並べてインストールできるようにします。" +
+        "複製版で地図を表示するには \"rootなしで地図表示\"が必要です。",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY)

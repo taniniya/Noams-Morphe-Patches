@@ -78,9 +78,9 @@ private fun app.morphe.patcher.patch.BytecodePatchContext.silenceClass(type: Str
 
 @Suppress("unused")
 val trackersPatch = bytecodePatch(
-    name = "Disable analytics and trackers",
-    description = "Stops Amplitude, AppsFlyer, Firebase Analytics and Sentry crash reports from sending what you do in the app, " +
-        "and removes the advertising id permissions.",
+    name = "解析・トラッカーを無効化",
+    description = "Amplitude、AppsFlyer、Firebase Analytics、Sentryのクラッシュレポートがアプリ内の行動を送信するのを止め、" +
+        "広告IDの権限も削除します。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

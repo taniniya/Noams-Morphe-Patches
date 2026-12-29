@@ -39,9 +39,9 @@ private const val OBJECT = "Ljava/lang/Object;"
 
 @Suppress("unused")
 val friendStickersPatch = bytecodePatch(
-    name = "Friends' stickers on the side",
-    description = "Adds a switch in Noam's Patches. When it's on, stickers friends send show as a small list in " +
-        "the top-left corner instead of Bump's full-screen takeover. Tapping a line tells the friend you got it.",
+    name = "友達のステッカーを横に表示",
+    description = "パッチ設定にスイッチを追加します。オンにすると友達のステッカーが全画面ではなく" +
+        "左上に小さなリストで表示されます。タップすると受け取ったことを友達に伝えます。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

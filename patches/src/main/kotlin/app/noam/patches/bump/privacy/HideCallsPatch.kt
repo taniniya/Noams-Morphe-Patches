@@ -17,9 +17,9 @@ private const val MODE_LISTENER = "Landroid/media/AudioManager\$OnModeChangedLis
 
 @Suppress("unused")
 val hideCallsPatch = bytecodePatch(
-    name = "Hide my calls",
-    description = "Adds a switch in Noam's Patches. When it's on, Bump doesn't send that you're on a call, for phone " +
-        "calls and calls in other apps.",
+    name = "通話中であることを隠す",
+    description = "パッチ設定にスイッチを追加します。オンにすると電話や他アプリの通話中であることを" +
+        "Bumpが送信しなくなります。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

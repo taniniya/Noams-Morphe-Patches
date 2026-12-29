@@ -18,9 +18,9 @@ import com.android.tools.smali.dexlib2.Opcode
 
 @Suppress("unused")
 val friendsMusicPatch = bytecodePatch(
-    name = "See friends' music",
-    description = "Adds a switch in Noam's Patches. When it's on, the songs friends share show without connecting " +
-        "Spotify. Nothing is sent.",
+    name = "友達の音楽を見る",
+    description = "パッチ設定にスイッチを追加します。オンにするとSpotifyを連携しなくても" +
+        "友達が共有した曲が見えます。こちらからは何も送信しません。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

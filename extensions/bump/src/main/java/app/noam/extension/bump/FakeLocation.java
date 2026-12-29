@@ -5,8 +5,8 @@ import android.location.Location;
 /**
  * Every location Bump sends goes through one method. While you're at a fake spot, that method gets that
  * spot instead of the phone's real one. No mock location app is involved, so Bump has nothing to flag as
- * faked. The "Fake my location" switch turns on holding the map to move; picking a spot there (or typing
- * one in Noam's Patches) moves you, and "Back to my real location" or the switch going off moves you back.
+ * faked. The "位置情報を偽装" switch turns on holding the map to move; picking a spot there (or typing
+ * one in Noam's Patches) moves you, and "本当の位置に戻る" or the switch going off moves you back.
  */
 public final class FakeLocation {
     static final String KEY = "fake_location";

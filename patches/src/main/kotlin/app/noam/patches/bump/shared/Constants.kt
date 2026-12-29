@@ -16,7 +16,7 @@ internal object Constants {
             AppTarget(
                 version = BUMP_VERSION,
                 minSdk = 32,
-                description = "Works without root, with a free map. With root (Root mount mode) it keeps Google's map.",
+                description = "rootなしで無料地図が使えます。rootあり（Root mountモード）ではGoogleの地図のままです。",
             ),
         ),
     )

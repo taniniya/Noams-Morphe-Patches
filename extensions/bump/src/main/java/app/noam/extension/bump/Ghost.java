@@ -2,12 +2,12 @@ package app.noam.extension.bump;
 
 /**
  * What Bump tells friends about you being around: that the app is open (see {@link Presence}), that a chat is on
- * screen, and what you're doing in a chat (typing with the text, recording, picking media). With Ghost mode on (the
+ * screen, and what you're doing in a chat (typing with the text, recording, picking media). With ゴーストモード on (the
  * button under the map's notifications bell), none of it goes out.
  */
 public final class Ghost {
     static final String KEY = "hide_online";
-    private static final String CANT_HIDE = "Ghost mode can't hide that you're online in this Bump version.";
+    private static final String CANT_HIDE = "このBumpバージョンではオンライン状態を隠せません。";
 
     private Ghost() {
     }
@@ -29,8 +29,8 @@ public final class Ghost {
         // Finding the upload takes a moment the first time.
         new Thread(() -> {
             boolean worked = Presence.hide(on);
-            if (on) Utils.toast(worked ? "Ghost mode on" : CANT_HIDE);
-            else Utils.toast("Ghost mode off. You show as online the next time you open Bump.");
+            if (on) Utils.toast(worked ? "ゴーストモード オン" : CANT_HIDE);
+            else Utils.toast("ゴーストモード オフ。次にBumpを開くとオンライン表示になります。");
         }, "NoamGhost").start();
     }
 

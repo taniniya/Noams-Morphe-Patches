@@ -9,7 +9,7 @@ import java.nio.ByteBuffer;
  * "In the app", the way friends see it: while Bump is open its core uploads that every 30 seconds, from a task it
  * starts by itself on "app opened". There is no way to ask it not to from Java.
  *
- * The core runs such a task through a table with the address of its "run" function. While Ghost mode is on, that one
+ * The core runs such a task through a table with the address of its "run" function. While ゴーストモード is on, that one
  * address points at two instructions of the core that only say "finished". So the task ends before it asks the server
  * for anything, and a running one ends the next time it wakes up. Nothing fails, so nothing is tried again.
  *

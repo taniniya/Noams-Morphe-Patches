@@ -34,7 +34,7 @@ private const val OBJECT = "Ljava/lang/Object;"
 private var anchorRowTitleId = 0
 
 internal val settingsResourcePatch = resourcePatch(
-    description = "Adds the Noam's Patches screen to the app.",
+    description = "パッチ設定画面をアプリに追加します。",
 ) {
     execute {
         document("res/values/public.xml").use { document ->
@@ -77,7 +77,7 @@ private fun List<Instruction>.lastWriteOf(register: Int, index: Int) =
     (index - 1 downTo 0).firstOrNull { (this[it] as? OneRegisterInstruction)?.registerA == register && this[it].opcode != Opcode.INVOKE_STATIC } ?: -1
 
 internal val settingsPatch = bytecodePatch(
-    description = "Adds a Noam's Patches item above Personalization in Bump's settings list.",
+    description = "Bumpの設定リストで「詳細な設定」の上にパッチ設定の行を追加します。",
 ) {
     dependsOn(extensionHookPatch, settingsResourcePatch)
 
@@ -163,8 +163,9 @@ internal val settingsPatch = bytecodePatch(
                         new-instance v$content, $wrapper
                         const v$flags, 0x4e6f616d
                         invoke-direct { v$content, v$flags, v$ours, v$trackedRegister }, $wrapper-><init>(I${OBJECT}Z)V
+                        const-string v$ours, "noam-patches-settings"
                         const v$flags, $flagsValue
-                        invoke-static { v$scope, v$key, v$content, v$flags }, $itemReference
+                        invoke-static { v$scope, v$ours, v$content, v$flags }, $itemReference
                     """,
                 )
                 added++

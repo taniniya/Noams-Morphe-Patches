@@ -15,7 +15,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * With "Fake my location" on, holding a spot on Bump's map asks whether to put your location there. Bump
+ * With "位置情報を偽装" on, holding a spot on Bump's map asks whether to put your location there. Bump
  * itself does nothing on a long press of the map, so this listener is the only one.
  */
 public final class MapPick {
@@ -86,14 +86,14 @@ public final class MapPick {
         if (activity == null || activity.isFinishing()) return;
         Runnable moveHere = () -> FakeLocation.moveTo(spot);
         if (FakeLocation.faking()) {
-            Ui.ask(activity, "Move here?", "Friends will see you at this spot instead.",
-                    "Move me here", moveHere,
-                    "Back to my real location", (Runnable) FakeLocation::backToReal,
-                    "Cancel", null);
+            Ui.ask(activity, "ここへ移動しますか？", "友達にはこの場所にいるように見えます。",
+                    "ここへ移動", moveHere,
+                    "本当の位置に戻る", (Runnable) FakeLocation::backToReal,
+                    "キャンセル", null);
         } else {
-            Ui.ask(activity, "Move here?", "Friends will see you at this spot instead of where you are.",
-                    "Move me here", moveHere,
-                    "Cancel", null);
+            Ui.ask(activity, "ここへ移動しますか？", "本当の場所ではなく、この場所にいるように友達へ見えます。",
+                    "ここへ移動", moveHere,
+                    "キャンセル", null);
         }
     }
 }

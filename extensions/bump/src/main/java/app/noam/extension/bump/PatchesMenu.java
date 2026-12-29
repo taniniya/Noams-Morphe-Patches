@@ -35,66 +35,66 @@ final class PatchesMenu {
 
         LinearLayout list = new LinearLayout(context);
         list.setOrientation(LinearLayout.VERTICAL);
-        list.addView(Ui.screenTitle(context, "Noam's Patches"));
+        list.addView(Ui.screenTitle(context, "パッチ設定"));
 
         if (Features.premium()) {
             LinearLayout club = Ui.card(context);
-            club.addView(Ui.switchRow(context, "Client side premium unlock",
-                    "Only on this phone. The server still knows.", Premium.KEY));
+            club.addView(Ui.switchRow(context, "プレミアム解放（端末内のみ）",
+                    "この端末だけ。サーバー側では未加入のままです。", Premium.KEY));
             list.addView(Ui.section(context, "Bump Club"));
             list.addView(club);
         }
 
         LinearLayout privacy = Ui.card(context);
         if (Features.hideViews()) {
-            privacy.addView(Ui.switchRow(context, "Hide that I looked",
-                    "At a friend's profile or spot on the map.", Views.KEY, on -> Views.refresh()));
+            privacy.addView(Ui.switchRow(context, "見たことを隠す",
+                    "友達のプロフィールや地図上の場所を見たとき。", Views.KEY, on -> Views.refresh()));
         }
         if (Features.battery()) {
-            privacy.addView(Ui.switchRow(context, "Hide my battery",
-                    "Friends see this percent, not charging.", Battery.KEY));
+            privacy.addView(Ui.switchRow(context, "バッテリー残量を隠す",
+                    "友達にはこのパーセントで、充電中ではないと表示されます。", Battery.KEY));
             privacy.addView(field(context, "100", Battery.PERCENT_KEY, "100", InputType.TYPE_CLASS_NUMBER,
-                    "From 0 to 100", "Pick a whole number from 0 to 100",
+                    "0から100", "0から100の整数を選んでください",
                     text -> Battery.parse(text) >= 0, null, null));
         }
         if (Features.hideCalls()) {
-            privacy.addView(Ui.switchRow(context, "Hide my calls",
-                    "Friends don't see when you're on a call.", Calls.KEY, on -> Calls.refresh()));
+            privacy.addView(Ui.switchRow(context, "通話中であることを隠す",
+                    "通話中であることが友達に分かりません。", Calls.KEY, on -> Calls.refresh()));
         }
         if (Features.closedLocation()) {
-            privacy.addView(Ui.switchRow(context, "No location while closed",
-                    "Bump follows you only while it's open.", ClosedLocation.KEY));
+            privacy.addView(Ui.switchRow(context, "閉じている間は位置情報を止める",
+                    "Bumpを開いている間だけ位置情報を追跡します。", ClosedLocation.KEY));
         }
         if (Features.fakeLocation()) {
-            privacy.addView(Ui.switchRow(context, "Fake my location",
-                    "Hold a spot on the map to move there.", FakeLocation.KEY, on -> {
+            privacy.addView(Ui.switchRow(context, "位置情報を偽装",
+                    "地図上の場所を長押しするとそこへ移動します。", FakeLocation.KEY, on -> {
                 if (!on) FakeLocation.backToReal();
             }));
-            privacy.addView(field(context, "Latitude, longitude", FakeLocation.POINT_KEY, "",
+            privacy.addView(field(context, "緯度, 経度", FakeLocation.POINT_KEY, "",
                     InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
-                    "Or paste a spot from Google Maps to move there", "Not a spot yet, like 32.0853, 34.7818",
+                    "Googleマップの場所を貼り付けても移動できます", "場所の形式ではありません。例: 32.0853, 34.7818",
                     text -> FakeLocation.parse(text) != null, FakeLocation::typed,
-                    () -> FakeLocation.faking() ? null : "Your location"));
+                    () -> FakeLocation.faking() ? null : "あなたの位置"));
         }
         if (privacy.getChildCount() > 0) {
-            list.addView(Ui.section(context, "Privacy"));
+            list.addView(Ui.section(context, "プライバシー"));
             list.addView(privacy);
         }
 
         LinearLayout friends = Ui.card(context);
         if (Features.friendsMusic()) {
-            friends.addView(Ui.switchRow(context, "See friends' music", "Without connecting Spotify.", Music.KEY));
+            friends.addView(Ui.switchRow(context, "友達の音楽を見る", "Spotifyを連携しなくても見えます。", Music.KEY));
         }
         if (Features.friendStickers()) {
-            friends.addView(Ui.switchRow(context, "Friends' stickers on the side",
-                    "Small lines. Tap one to say you got it.", FriendStickers.KEY));
+            friends.addView(Ui.switchRow(context, "友達のステッカーを横に表示",
+                    "小さな行で表示。タップで受け取ったことを伝えます。", FriendStickers.KEY));
         }
         if (Features.stickerSpam()) {
-            friends.addView(Ui.switchRow(context, "Sticker bursts",
-                    "Hold through 3, 2, 1, then type how many.", StickerSpam.KEY));
+            friends.addView(Ui.switchRow(context, "ステッカーをまとめて送信",
+                    "3・2・1まで長押しして、個数を入力します。", StickerSpam.KEY));
         }
         if (friends.getChildCount() > 0) {
-            list.addView(Ui.section(context, "Friends"));
+            list.addView(Ui.section(context, "友達"));
             list.addView(friends);
         }
 
@@ -103,12 +103,12 @@ final class PatchesMenu {
             for (String[] feature : Hidden.FEATURES) {
                 hidden.addView(Ui.switchRow(context, feature[1], feature[2], Hidden.key(feature[0])));
             }
-            list.addView(Ui.section(context, "Hidden features"));
+            list.addView(Ui.section(context, "隠し機能"));
             list.addView(hidden);
         }
 
         if (Features.freeMap() && FreeMap.needed()) {
-            TextView map = Ui.text(context, "Map: " + FreeMap.CREDIT + ". Satellite: " + FreeMap.PHOTOS + ".", 13, Ui.SUBTEXT, false);
+            TextView map = Ui.text(context, 地図: " + FreeMap.CREDIT + 。衛星写真: " + FreeMap.PHOTOS + ".", 13, Ui.SUBTEXT, false);
             map.setLineSpacing(Ui.dp(context, 3), 1f);
             map.setPadding(Ui.dp(context, 16), Ui.dp(context, 4), Ui.dp(context, 16), 0);
             map.setOnClickListener(view -> FreeMap.showLicense(context));
@@ -162,7 +162,7 @@ final class PatchesMenu {
     /**
      * A text box inside a card. What's typed is saved whenever it's valid; when the box loses focus with
      * something invalid in it, it goes back to what it held before editing, so it always shows what friends get.
-     * When {@code instead} has something to say (like "Your location" while you aren't at a fake spot), the box shows
+     * When {@code instead} has something to say (like "あなたの位置" while you aren't at a fake spot), the box shows
      * that in place of the saved value, and an empty box goes back to showing it.
      */
     private static LinearLayout field(Context context, String hint, String key, String fallback, int inputType,

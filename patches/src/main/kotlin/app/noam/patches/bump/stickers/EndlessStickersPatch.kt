@@ -37,9 +37,9 @@ private val Instruction.writtenRegister get() =
 
 @Suppress("unused")
 val endlessStickersPatch = bytecodePatch(
-    name = "Sticker bursts",
-    description = "Adds a switch in Noam's Patches. When it's on, holding a sticker on a friend through a 3, 2, 1 " +
-        "countdown and letting go asks how many to send, and Bump sends that many at once.",
+    name = "ステッカーをまとめて送信",
+    description = "パッチ設定にスイッチを追加します。オンにするとステッカーを3・2・1のカウントダウンまで長押しして離すと、" +
+        "送信する個数を聞かれ、その数だけまとめて送ります。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

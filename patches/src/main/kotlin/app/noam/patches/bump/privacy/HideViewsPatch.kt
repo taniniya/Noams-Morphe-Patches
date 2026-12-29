@@ -30,9 +30,9 @@ private val VIEW_CALLS = listOf(
 
 @Suppress("unused")
 val hideViewsPatch = bytecodePatch(
-    name = "Hide that I looked",
-    description = "Adds a switch in Noam's Patches. When it's on, friends don't see you in their profile viewers " +
-        "or map viewers when you open the map or their profile, or check their spot. Their profile and location still load.",
+    name = "見たことを隠す",
+    description = "パッチ設定にスイッチを追加します。オンにすると地図やプロフィールを開いたり友達の場所を確認しても、" +
+        "プロフィールや地図の閲覧者として友達に表示されません。相手のプロフィールと位置情報は表示されます。",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 

@@ -117,7 +117,7 @@ public final class FreeMap {
         }
     }
 
-    /** A map was made: puts a layer over it, and hears a held spot for "Fake my location". */
+    /** A map was made: puts a layer over it, and hears a held spot for "位置情報を偽装". */
     public static void made(FrameLayout map) {
         if (!drawing) return;
         Layer layer = new Layer(map);

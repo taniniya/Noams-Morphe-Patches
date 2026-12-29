@@ -22,7 +22,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 
 /**
- * Ghost mode as a button on the map, right under Bump's notifications bell. The map's top-right column is a list
+ * ゴーストモード as a button on the map, right under Bump's notifications bell. The map's top-right column is a list
  * of items (the profile picture and the bell are two of them, the third slot is empty); the patch makes this class
  * one of those items and puts it in the empty slot. It draws Bump's own bell button with Bump's ghost icon in
  * place of the bell: the bell's lit look while ghost mode is on, its quiet look while it's off. Around it goes the
@@ -201,7 +201,7 @@ public final class GhostButton {
         long now = SystemClock.uptimeMillis();
         if (now - lastHint < 2500) return;
         lastHint = now;
-        Utils.toast("Hold to turn Ghost mode off");
+        Utils.toast("長押しでゴーストモードをオフ");
     }
 
     private static void animate() {
@@ -262,7 +262,7 @@ public final class GhostButton {
     }
 
     private static final Function1<Object, Object> SPOKEN = receiver -> {
-        describe(receiver, null, Collections.singletonList(isOn() ? "Ghost mode is on. Turn it off" : "Ghost mode is off. Turn it on"));
+        describe(receiver, null, Collections.singletonList(isOn() ? "ゴーストモード オン。タップでオフ" : "ゴーストモード オフ。タップでオン"));
         return null;
     };
 

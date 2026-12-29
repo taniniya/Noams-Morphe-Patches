@@ -7,8 +7,8 @@ package app.noam.extension.bump;
 public final class Hidden {
     /** Bump's key, and the name and line of the switch. */
     static final String[][] FEATURES = {
-            {"is_fireworks_enabled", "Fireworks", "Send \uD83C\uDF86\uD83C\uDF86\uD83C\uDF86 in a chat."},
-            {"pollock_stickers_panel_v2_enabled", "New sticker panel", "In chats, with one search box."},
+            {"is_fireworks_enabled", "花火", "Send \uD83C\uDF86\uD83C\uDF86\uD83C\uDF86 in a chat."},
+            {"pollock_stickers_panel_v2_enabled", "新しいステッカーパネル", "チャットで使えます。検索ボックスが1つあります。"},
     };
 
     private Hidden() {

@@ -7,7 +7,7 @@ import app.noam.patches.bump.shared.Constants
 
 /** Gives the extension the app's context. */
 internal val extensionHookPatch = bytecodePatch(
-    description = "Connects the Morphe extension to the app.",
+    description = "Morphe拡張機能をアプリに接続します。",
 ) {
     extendWith(Constants.EXTENSION_FILE)
 
