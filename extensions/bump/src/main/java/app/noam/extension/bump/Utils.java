@@ -27,6 +27,7 @@ public final class Utils {
             @Override
             public void onActivityResumed(Activity activity) {
                 resumed = new WeakReference<>(activity);
+                SettingsOverlay.attach(activity);
                 FriendStickers.appShown();
             }
 
