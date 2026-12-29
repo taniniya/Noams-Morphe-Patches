@@ -30,7 +30,7 @@ public final class FakeLocation {
     }
 
     static boolean faking() {
-        return Utils.getBoolean(KEY, false) && Utils.getBoolean(ACTIVE_KEY, false);
+        return Utils.getBoolean(KEY, true) && Utils.getBoolean(ACTIVE_KEY, false);
     }
 
     static void moveTo(String spot) {
@@ -40,7 +40,7 @@ public final class FakeLocation {
 
     /** A spot typed in Noam's Patches moves you there while the switch is on. */
     static void typed(String spot) {
-        if (Utils.getBoolean(KEY, false)) moveTo(spot);
+        if (Utils.getBoolean(KEY, true)) moveTo(spot);
     }
 
     static void backToReal() {

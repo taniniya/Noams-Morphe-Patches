@@ -76,7 +76,7 @@ public final class MapPick {
 
     /** A long press at this spot, on Google's map or on the free one. */
     static void longPress(double latitude, double longitude) {
-        if (!Utils.getBoolean(FakeLocation.KEY, false)) return;
+        if (!Utils.getBoolean(FakeLocation.KEY, true)) return;
         String spot = String.format(Locale.US, "%.6f, %.6f", latitude, longitude);
         MAIN.post(() -> ask(spot));
     }
